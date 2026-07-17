@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>உடல்நல ஜோதிடம்</title>
+    <link rel="stylesheet" href="guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="English/image/s6.jpg" alt="Health Astrology">
+
+                <h2>உடல்நல ஜோதிடம்</h2>
+
+                <p>
+                உங்கள் முழுமையான உடல்நலம் மற்றும் நல்வாழ்வைப் பற்றிய தனிப்பட்ட ஜோதிட ஆலோசனையைப் பெறுங்கள். கிரகங்களின் தாக்கத்தைப் புரிந்துகொண்டு, ஆரோக்கியமான மற்றும் சமநிலையான வாழ்க்கையை வாழ அனுபவமிக்க வேத ஜோதிடர்களின் வழிகாட்டுதலைப் பெறுங்கள்.
+                </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ தனிப்பட்ட உடல்நல பகுப்பாய்வு</div>
+
+                <div class="feature">✔ ஆரோக்கியம் மற்றும் வாழ்க்கை முறை வழிகாட்டுதல்</div>
+
+                <div class="feature">✔ மனஅழுத்த மேலாண்மை ஆலோசனை</div>
+
+                <div class="feature">✔ நேர்மறை ஆற்றல் மற்றும் சமநிலை</div>
+
+                <div class="feature">✔ அனுபவமிக்க வேத ஜோதிடர்கள்</div>
+
+                <div class="feature">✔ 100% ரகசிய ஆலோசனை</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>உடல்நல ஜோதிட ஆலோசனையை பதிவு செய்யுங்கள்</h1>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>முழு பெயர் *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மொபைல் எண் *</label>
+                        <input type="tel"
+                               id="mobile"
+                               maxlength="10"
+                               placeholder="மொபைல் எண்ணை உள்ளிடவும்"
+                               pattern="[6-9][0-9]{9}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மின்னஞ்சல் முகவரி *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த தேதி *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த நேரம் *</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த இடம் *</label>
+
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>முக்கிய உடல்நல கவலை</label>
+
+                        <select>
+
+                     <option>பொதுவான உடல்நலம்</option>
+                                                
+                        <option>மனஅழுத்தம் மற்றும் பதட்டம்</option>
+                                                
+                        <option>உடல் சக்தி மற்றும் உற்சாகம்</option>
+                                                
+                        <option>மனநலம்</option>
+                                                
+                        <option>ஆரோக்கியமான வாழ்க்கை முறை</option>
+                                                
+                        <option>மற்றவை</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>உங்கள் கேள்வி</label>
+
+                    <textarea rows="5"
+                        placeholder="உங்கள் உடல்நலம் அல்லது நல்வாழ்வு தொடர்பான கேள்வியை இங்கே எழுதுங்கள்..."></textarea>
+
+                </div>
+
+                <button type="submit">
+                    உடல்நல வழிகாட்டுதலைப் பெறுங்கள்
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+       alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

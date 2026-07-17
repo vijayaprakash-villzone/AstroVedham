@@ -1,0 +1,253 @@
+/* ============================================================
+   GLOBAL STYLES
+   ============================================================
+   This file loads FIRST, before every section's own stylesheet,
+   and holds everything that's page-wide rather than specific to
+   one section: reset rules, base typography, the preloader, the
+   scroll-to-top button, and the accessibility "skip to content"
+   link.
+
+   Section order:
+   1. Reset / box-sizing
+   2. Mobile-first base typography
+   3. Global behavior (smooth scroll, lazy-loaded images)
+   4. Skip-to-content link
+   5. Page preloader
+   6. Scroll-to-top button
+   7. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. RESET / BOX-SIZING
+   ------------------------------------------------------------
+   border-box on every element means padding/border are included
+   in an element's declared width instead of added on top of it
+   — this is what makes the auto-fit/minmax grids and percentage
+   widths used throughout every other CSS file in this project
+   behave predictably instead of silently overflowing.
+------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Images/videos never overflow their container by default,
+   and lose their intrinsic bottom whitespace gap */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ------------------------------------------------------------
+   2. MOBILE-FIRST BASE TYPOGRAPHY
+   ------------------------------------------------------------
+   These are the UNPREFIXED, default rules — meaning they are
+   what every phone-width visitor gets with zero media queries
+   applied. Every section file in this project (hero, services,
+   features, etc.) then layers refinements on top using clamp()
+   for fluid type and auto-fit/minmax for fluid grids, so most
+   sizing already scales continuously between mobile and desktop
+   without needing a breakpoint at all. The one min-width query
+   below only nudges the base line-height slightly wider once
+   there's room for longer lines — the classic mobile-first
+   pattern of "start minimal, add refinements as space allows"
+   rather than "start desktop, strip things away.".
+------------------------------------------------------------ */
+html {
+  font-size: 100%; /* respects the user's browser font-size setting instead of overriding it */
+  -webkit-text-size-adjust: 100%; /* prevents iOS Safari auto-inflating text on rotate */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #111827;
+}
+
+@media (min-width: 1200px) {
+  body {
+    line-height: 1.6; /* slightly airier on wide screens where lines are longer */
+  }
+}
+
+
+/* ------------------------------------------------------------
+   3. GLOBAL BEHAVIOR
+   ------------------------------------------------------------
+   scroll-behavior: smooth makes every same-page anchor link
+   (nav links, hero's scroll indicator, footer's "back to top"
+   link) glide instead of jump — no JS scroll-hijacking needed
+   for the common case. main.js still handles the scroll-to-top
+   BUTTON specifically since that one needs a dynamically shown/
+   hidden element, not just a link.
+------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ------------------------------------------------------------
+   4. SKIP-TO-CONTENT LINK
+   ------------------------------------------------------------
+   The single most impactful accessibility addition for a
+   keyboard user: without it, every page load forces tabbing
+   through the entire navbar before reaching real content. It's
+   visually hidden until focused, at which point it jumps into
+   view at the top-left so sighted keyboard users can see it too.
+------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: #111827;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+
+/* ------------------------------------------------------------
+   5. PAGE PRELOADER
+   ------------------------------------------------------------
+   A full-viewport overlay shown while the page's critical
+   assets (fonts, layout) are still settling, removed by main.js
+   once the window's 'load' event fires. Purely CSS-driven
+   spinner (no image/GIF asset), and fades out via opacity/
+   visibility rather than being yanked out instantly, so the
+   transition to real content doesn't feel like a jump-cut.
+------------------------------------------------------------ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #e5e7eb;
+  border-top-color: var(--nav-active, #2563eb);
+  border-radius: 50%;
+  animation: preloaderSpin 0.8s linear infinite;
+}
+
+@keyframes preloaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ------------------------------------------------------------
+   6. SCROLL-TO-TOP BUTTON
+   ------------------------------------------------------------
+   Hidden below the viewport until main.js adds .is-visible
+   (once the user has scrolled past a threshold), then fades and
+   slides up into view. A real <button>, not a div, for the same
+   keyboard-accessibility reasoning used throughout this project.
+------------------------------------------------------------ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--nav-active, #2563eb);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover,
+.scroll-top-btn:focus-visible {
+  filter: brightness(1.1);
+}
+
+.scroll-top-btn:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 3px;
+}
+
+.scroll-top-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   7. REDUCED MOTION
+   ------------------------------------------------------------
+   Turns off smooth-scrolling and the spinner's rotation for
+   users who've asked their OS to minimize motion — the spinner
+   still communicates "loading" via a pulsing opacity instead.
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .preloader__spinner {
+    animation: preloaderPulse 1.2s ease-in-out infinite;
+  }
+  .scroll-top-btn,
+  .skip-link {
+    transition: none !important;
+  }
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

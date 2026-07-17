@@ -1,0 +1,566 @@
+/* ============================================================
+   HERO SECTION STYLES
+   ============================================================
+   Section order:
+   1. Theme variables       -> reuses navbar's accent so both
+                               sections stay visually consistent
+   2. Layout shell
+   3. Animated background   -> pure CSS, no image assets needed
+   4. Heading / subheading
+   5. CTA buttons
+   6. Scroll indicator
+   7. Scroll-reveal utility -> class JS toggles on intersection
+   8. Responsive breakpoints
+   9. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+   ------------------------------------------------------------
+   var(--nav-active) etc. fall back to a default if navbar.css
+   isn't loaded on this page, but when both files are present
+   together the hero automatically matches the navbar's accent
+   color — one less place to keep two themes in sync.
+------------------------------------------------------------ */
+:root {
+  --hero-accent: var(--nav-active, #2563eb);
+  --hero-accent-soft: color-mix(in srgb, var(--hero-accent) 15%, transparent);
+  --hero-bg-start: #0f172a;   /* dark end of the background gradient */
+  --hero-bg-end: #1e293b;     /* lighter end of the background gradient */
+  --hero-heading: #ffffff;
+  --hero-subheading: #cbd5e1;
+  --hero-btn-primary-text: #ffffff;
+  --hero-btn-secondary-text: #ffffff;
+  --hero-transition: 0.3s ease;
+}
+.language-switcher{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-left:20px;
+
+}
+
+.language-switcher a{
+
+    text-decoration:none;
+
+    color:#2407e0;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.language-switcher a:hover{
+
+    color:#d4af37;
+
+}
+
+.language-switcher .active{
+
+    color:#d4af37;
+
+}
+
+
+/* ------------------------------------------------------------
+   2. LAYOUT SHELL
+------------------------------------------------------------ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* clips the animated background shapes */
+  padding: 6rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2; /* sits above the background layer */
+  max-width: 720px;
+  
+}
+
+
+/* ------------------------------------------------------------
+   3. ANIMATED BACKGROUND
+   ------------------------------------------------------------
+   Three blurred, colored circles ("blobs") drift slowly using
+   a single shared keyframe animation with staggered delays and
+   sizes. This gives a modern, premium feel without needing any
+   image or video asset — fully CSS, so it's lightweight and
+   infinitely resizable/recolorable via variables.
+
+   will-change: transform hints the browser to promote these
+   elements to their own compositor layer, keeping the drifting
+   animation smooth even while the rest of the page scrolls.
+------------------------------------------------------------ */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:url("English/image/b5.png");
+  background-repeat: no-repeat; 
+  background-size: cover;
+}
+
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: heroDrift 16s ease-in-out infinite;
+}
+@keyframes heroDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -20px) scale(1.08); }
+  66%      { transform: translate(-20px, 25px) scale(0.95); }
+}
+
+/* Faint grid overlay adds texture/depth without a real image */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+
+/* ------------------------------------------------------------
+   4. HEADING / SUBHEADING
+   ------------------------------------------------------------
+   Each element has its own [data-reveal] entry with a
+   staggered transition-delay (set inline via CSS custom
+   property --d in the HTML) so heading, subheading, and
+   buttons cascade in one after another rather than all
+   appearing simultaneously — a small detail that reads as
+   "designed" rather than "generated".
+------------------------------------------------------------ */
+.hero__heading {
+  font-size: clamp(2.25rem, 5vw + 1rem, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--hero-heading);
+  margin: 0 0 1.25rem;
+}
+
+.hero__heading span {
+  /* Optional accent word — wrap a word in <span> in the HTML
+     to make it pop in the theme's accent color. */
+  color: var(--hero-accent);
+}
+
+.hero__subheading {
+  font-size: clamp(1rem, 1vw + 0.9rem, 1.25rem);
+  line-height: 1.6;
+  color: rgb(238, 247, 239);
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+}
+
+
+/* ------------------------------------------------------------
+   5. CTA BUTTONS
+   ------------------------------------------------------------
+   Primary = solid accent fill for the main conversion action.
+   Secondary = outline/ghost so it doesn't visually compete with
+   the primary button. Both share a base class for spacing/
+   sizing, then diverge only in color treatment.
+------------------------------------------------------------ */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--hero-transition), box-shadow var(--hero-transition), background var(--hero-transition);
+}
+
+/* Subtle lift on hover — transform only, so it stays smooth */
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+}
+
+.btn--primary {
+  background: var(--hero-accent);
+  color: var(--hero-btn-primary-text);
+  box-shadow: 0 8px 20px var(--hero-accent-soft);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  box-shadow: 0 12px 28px var(--hero-accent-soft);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--hero-btn-secondary-text);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   6. SCROLL INDICATOR
+   ------------------------------------------------------------
+   A small bouncing mouse/chevron at the bottom of the hero that
+   both signals "there's more below" and acts as a real clickable
+   link (JS smooth-scrolls to the next section). Built as a
+   <button>, not a decorative div, so it's keyboard-operable too.
+------------------------------------------------------------ */
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  color: var(--hero-subheading);
+  cursor: pointer;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-icon {
+  width: 22px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero__scroll-icon::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--hero-accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: heroScrollDot 1.8s ease-in-out infinite;
+}
+
+@keyframes heroScrollDot {
+  0%   { transform: translate(-50%, 0);    opacity: 1; }
+  70%  { transform: translate(-50%, 14px); opacity: 0; }
+  100% { transform: translate(-50%, 0);    opacity: 0; }
+}
+
+
+/* ------------------------------------------------------------
+   7. SCROLL-REVEAL UTILITY
+   ------------------------------------------------------------
+   Generic, reusable animation classes — not hero-specific.
+   JS (hero.js) adds .is-visible to any [data-reveal] element
+   once it scrolls into view via IntersectionObserver. Reuse
+   these same two classes on your About/Services/Portfolio
+   sections for consistent scroll-in animation across the site.
+------------------------------------------------------------ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--d, 0s);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ------------------------------------------------------------
+   8. RESPONSIVE BREAKPOINTS
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .hero {
+    padding: 5rem 1.25rem 3.5rem;
+  }
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn {
+    width: 100%;
+  }
+  .hero__blob--1,
+  .hero__blob--2,
+  .hero__blob--3 {
+    filter: blur(50px); /* cheaper to render on lower-powered mobile GPUs */
+  }
+}
+
+
+/* ------------------------------------------------------------
+   9. REDUCED MOTION
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hero__blob,
+  .hero__scroll-icon::before {
+    animation: none !important;
+  }
+  [data-reveal] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    transform: none;
+  }
+}
+.whatsapp-btn{
+
+    position:fixed;
+
+    bottom:25px;
+
+    right:25px;
+
+    width:65px;
+
+    height:65px;
+
+    background:#25D366;
+
+    color:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    text-decoration:none;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+    z-index:9999;
+
+    transition:.3s;
+
+}
+
+.whatsapp-btn:hover{
+
+    transform:scale(1.1);
+
+    background:#1EBE5D;
+
+}
+.whatsapp-btn::before{
+
+    content:"Chat with us";
+
+    position:absolute;
+
+    right:75px;
+
+    background:#222;
+
+    color:#fff;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    font-size:14px;
+
+    opacity:0;
+
+    transition:.3s;
+
+    white-space:nowrap;
+
+}
+
+.whatsapp-btn:hover::before{
+
+    opacity:1;
+
+}
+.home-services{
+
+    padding:90px 8%;
+    background: #e8e7b7a7;
+
+}
+
+.section-title{
+
+    text-align:center;
+    margin-bottom:60px;
+
+}
+
+.section-title h2{
+
+    color:#121211;
+    font-size:42px;
+    margin-bottom:15px;
+
+}
+
+.section-title p{
+
+    color:#2a0ff2;
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+
+}
+
+.services-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+
+}
+
+.service-card{
+
+    background: #07aef6;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.4s;
+    border:1px solid rgba(244, 188, 3, 0.912);
+
+}
+
+.service-card:hover{
+
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(212,175,55,.18);
+
+}
+
+.service-card img{
+
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius: 20px;
+
+}
+
+.service-content{
+
+    padding:30px;
+
+}
+
+.service-content h3{
+
+    color:#d4af37;
+    margin-bottom:15px;
+    font-size:24px;
+
+}
+
+.service-content p{
+
+    color:#b40b0b74;
+    line-height:1.8;
+    margin-bottom:25px;
+
+}
+
+.service-btn{
+
+    display:inline-block;
+    text-decoration:none;
+    background:#d4af37;
+    color:#111;
+    padding:12px 28px;
+    border-radius:30px;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+.service-btn:hover{
+
+    background:white;
+
+}
+
+.view-all{
+
+    text-align:center;
+    margin-top:60px;
+
+}
+
+.view-all-btn{
+
+    display:inline-block;
+    padding:15px 40px;
+    background:transparent;
+    color:#d4af37;
+    border:2px solid #d4af37;
+    border-radius:40px;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+
+}
+
+.view-all-btn:hover{
+
+    background:#d4af37;
+    color:#111;
+
+}

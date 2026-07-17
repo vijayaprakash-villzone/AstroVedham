@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastu consaltation</title>
+    <link rel="stylesheet" href="../guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="image/s5.jpg" alt="Vastu Consultation">
+
+            <h2>Vastu Consultation</h2>
+
+            <p>
+                Improve the harmony and positive energy of your home or office
+                with expert Vastu Consultation. Get personalized recommendations
+                for prosperity, health, peace, and success.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ Home & Office Vastu</div>
+
+                <div class="feature">✔ Positive Energy Analysis</div>
+
+                <div class="feature">✔ Wealth & Prosperity Guidance</div>
+
+                <div class="feature">✔ Family Harmony</div>
+
+                <div class="feature">✔ Practical Vastu Remedies</div>
+
+                <div class="feature">✔ 100% Confidential Consultation</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>Book Vastu Consultation</h1>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel"
+                               id="mobile"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Property Type *</label>
+
+                        <select required>
+                            <option value="">Select</option>
+                            <option>House</option>
+                            <option>Apartment</option>
+                            <option>Office</option>
+                            <option>Shop</option>
+                            <option>Commercial Building</option>
+                            <option>Factory</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>State *</label>
+                        <input type="text" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Main Concern</label>
+
+                    <select>
+
+                        <option>Home Vastu</option>
+                        <option>Office Vastu</option>
+                        <option>Business Growth</option>
+                        <option>Health & Well-being</option>
+                        <option>Family Harmony</option>
+                        <option>Property Purchase</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Upload Floor Plan (Optional)</label>
+
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Additional Details</label>
+
+                    <textarea rows="5"
+                    placeholder="Describe your property or specific concern..."></textarea>
+
+                </div>
+
+                <button type="submit">
+                    Book Vastu Consultation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

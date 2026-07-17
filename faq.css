@@ -1,0 +1,228 @@
+/* ============================================================
+   FAQ ACCORDION SECTION
+   ============================================================
+   Section order:
+   1. Theme variables
+   2. Section shell + heading
+   3. Accordion item shell
+   4. Trigger button (question row)
+   5. Panel + the grid-rows open/close animation
+   6. Responsive breakpoints
+   7. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --faq-accent: var(--nav-active, #2563eb);
+  --faq-bg: #f8fafc;
+  --faq-item-bg: #ffffff;
+  --faq-border: #e5e7eb;
+  --faq-heading: #111827;
+  --faq-text: #4b5563;
+  --faq-transition: 0.3s ease;
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL + HEADING
+------------------------------------------------------------ */
+.faq {
+  background: var(--faq-bg);
+  padding: 6rem 1.5rem;
+}
+
+.faq__inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.faq__header {
+  text-align: center;
+  margin: 0 auto 3rem;
+}
+
+.faq__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faq-accent);
+  margin-bottom: 0.75rem;
+}
+
+.faq__title {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-weight: 800;
+  color: var(--faq-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.faq__subtitle {
+  color: var(--faq-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   3. ACCORDION ITEM SHELL
+------------------------------------------------------------ */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.accordion-item {
+  background: var(--faq-item-bg);
+  border: 1px solid var(--faq-border);
+  border-radius: 14px;
+  overflow: hidden; /* keeps the panel's content clipped during the collapse animation */
+}
+
+
+/* ------------------------------------------------------------
+   4. TRIGGER BUTTON (QUESTION ROW)
+   ------------------------------------------------------------
+   A real <button> (full-width, styled to remove default button
+   chrome) so the whole question row is keyboard-focusable and
+   activates on Enter/Space — no click-handler-on-a-div hacks.
+   The "+" icon rotates into an "x" via CSS driven purely by the
+   [aria-expanded] attribute JS toggles — no separate open/closed
+   class needed just for the icon.
+------------------------------------------------------------ */
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--faq-heading);
+  cursor: pointer;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--faq-accent);
+  outline-offset: -2px;
+}
+
+.accordion-trigger__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+
+.accordion-trigger__icon::before,
+.accordion-trigger__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--faq-accent);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform var(--faq-transition);
+}
+
+/* Horizontal bar of the "+" */
+.accordion-trigger__icon::before {
+  width: 14px;
+  height: 2px;
+}
+
+/* Vertical bar of the "+" — rotates flat to form the "-"/"x"
+   look when the panel is open */
+.accordion-trigger__icon::after {
+  width: 2px;
+  height: 14px;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-trigger__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+}
+
+
+/* ------------------------------------------------------------
+   5. PANEL + GRID-ROWS OPEN/CLOSE ANIMATION
+   ------------------------------------------------------------
+   This is the modern, JS-free way to smoothly animate an
+   element to/from "auto" height (a long-standing CSS
+   limitation — you normally cannot transition to height: auto
+   directly). The trick:
+
+   - .accordion-panel is a CSS GRID with a single row sized
+     "grid-template-rows: 0fr" when closed.
+   - Its one child, .accordion-panel__inner, sits inside that
+     row and has min-height: 0 so it can actually shrink to
+     zero instead of forcing the row open.
+   - Opening switches grid-template-rows to "1fr", which
+     transitions smoothly because grid track sizes (fr units)
+     ARE animatable — unlike height: auto.
+   - No JS height calculation (no scrollHeight reads/writes)
+     is needed at all; the browser's layout engine does the
+     measuring, so this stays correct even if the panel's text
+     wraps differently after a font/zoom change.
+------------------------------------------------------------ */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--faq-transition);
+}
+
+.accordion-item.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordion-panel__text {
+  padding: 0 1.5rem 1.25rem;
+  color: var(--faq-text);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .faq {
+    padding: 4.5rem 1.25rem;
+  }
+  .accordion-trigger {
+    padding: 1.1rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .accordion-panel__text {
+    padding: 0 1.25rem 1.1rem;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   7. REDUCED MOTION
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel,
+  .accordion-trigger__icon::before,
+  .accordion-trigger__icon::after {
+    transition: none !important;
+  }
+}

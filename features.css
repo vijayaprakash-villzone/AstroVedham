@@ -1,0 +1,201 @@
+/* ============================================================
+   "WHY CHOOSE ASTROVEDHAM" FEATURES SECTION
+   ============================================================
+   Section order:
+   1. Theme variables      -> same accent as the rest of the site
+   2. Section shell + heading
+   3. Feature grid           -> responsive, auto-reflowing
+   4. Feature item anatomy   -> icon, stat, title, text
+   5. Hover effect
+   6. Responsive breakpoints
+   7. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --feat-accent: var(--nav-active, #2563eb);
+  --feat-accent-soft: color-mix(in srgb, var(--feat-accent) 12%, transparent);
+  --feat-bg: #ffffff;
+  --feat-card-bg: #f8fafc;
+  --feat-heading: #111827;
+  --feat-text: #4b5563;
+  --feat-stat: var(--feat-accent);
+  --feat-transition: 0.3s ease;
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL + HEADING
+------------------------------------------------------------ */
+.features {
+  background: var(--feat-bg);
+  padding: 6rem 1.5rem;
+}
+
+.features__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+}
+
+.features__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--feat-accent);
+  margin-bottom: 0.75rem;
+}
+
+.features__title {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-weight: 800;
+  color: var(--feat-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.features__subtitle {
+  color: var(--feat-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   3. FEATURE GRID
+   ------------------------------------------------------------
+   auto-fit + minmax reflows 4 -> 2 -> 1 columns on its own as
+   the viewport narrows — the same responsive pattern used in
+   services.css, kept consistent across sections so both grids
+   behave identically at every breakpoint.
+------------------------------------------------------------ */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+}
+
+
+/* ------------------------------------------------------------
+   4. FEATURE ITEM ANATOMY
+   ------------------------------------------------------------
+   Each item pairs an icon with an optional "stat" (e.g. "10+
+   Years") to make the claim feel concrete rather than purely
+   promotional — a common, trust-building pattern for service
+   sites where the visitor can't "see" the product in advance.
+   The stat is optional per-item: if a <p class="feature__stat">
+   is omitted, the layout still works (title just sits closer
+   to the icon).
+------------------------------------------------------------ */
+.feature {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 16px;
+  background: var(--feat-card-bg);
+  transition: transform var(--feat-transition), box-shadow var(--feat-transition);
+}
+
+.feature__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--feat-accent-soft);
+  color: var(--feat-accent);
+  transition: background var(--feat-transition), color var(--feat-transition), transform var(--feat-transition);
+}
+
+.feature__icon svg {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.feature__stat {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--feat-stat);
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.feature__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--feat-heading);
+  margin: 0 0 0.5rem;
+}
+
+.feature__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--feat-text);
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   5. HOVER EFFECT
+   ------------------------------------------------------------
+   A gentle lift + icon color flip — intentionally quieter than
+   the services cards (translateY(-4px) vs -8px) since this
+   section is about building trust/credibility rather than
+   driving a click, so the motion stays understated.
+------------------------------------------------------------ */
+.feature:hover,
+.feature:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.feature:hover .feature__icon,
+.feature:focus-within .feature__icon {
+  background: var(--feat-accent);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+
+/* ------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .features {
+    padding: 4.5rem 1.25rem;
+  }
+  .features__grid {
+    gap: 1.25rem;
+  }
+  .feature {
+    padding: 1.75rem 1rem;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   7. REDUCED MOTION
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .feature,
+  .feature__icon {
+    transition: none !important;
+  }
+  .feature:hover,
+  .feature:focus-within {
+    transform: none;
+  }
+}

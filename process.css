@@ -1,0 +1,208 @@
+/* ============================================================
+   CONSULTATION PROCESS (TIMELINE) SECTION
+   ============================================================
+   Section order:
+   1. Theme variables
+   2. Section shell + heading
+   3. Timeline track           -> the connecting line itself
+   4. Step anatomy              -> number badge, icon, title, text
+   5. Desktop layout (horizontal)
+   6. Mobile layout (vertical)  -> line moves to the left edge
+   7. Reduced motion
+
+   DESIGN NOTE ON NUMBERED STEPS:
+   Numbered markers (01/02/03/04) are used here deliberately,
+   NOT as decoration — a consultation process is a real,
+   ordered sequence the client must follow in order, so the
+   numbering carries genuine information (do this, then this).
+   That's different from using 01/02/03 on things like feature
+   lists where order doesn't actually matter.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --proc-accent: var(--nav-active, #2563eb);
+  --proc-accent-soft: color-mix(in srgb, var(--proc-accent) 12%, transparent);
+  --proc-bg: #f8fafc;
+  --proc-card-bg: #ffffff;
+  --proc-line: #e2e8f0;
+  --proc-heading: #111827;
+  --proc-text: #4b5563;
+  --proc-transition: 0.3s ease;
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL + HEADING
+------------------------------------------------------------ */
+.process {
+  background: var(--proc-bg);
+  padding: 6rem 1.5rem;
+}
+
+.process__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.process__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 4rem;
+}
+
+.process__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--proc-accent);
+  margin-bottom: 0.75rem;
+}
+
+.process__title {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-weight: 800;
+  color: var(--proc-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.process__subtitle {
+  color: var(--proc-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   3. TIMELINE TRACK
+   ------------------------------------------------------------
+   .process__track is the positioning context for the connecting
+   line. On desktop the line is a horizontal bar running through
+   the middle of the step badges; on mobile (section 6 below) it
+   becomes a vertical bar down the left edge instead. Built with
+   a single ::before pseudo-element rather than a real DOM node,
+   since it's purely decorative (aria-hidden implicitly, as
+   pseudo-elements are never exposed to assistive tech).
+------------------------------------------------------------ */
+.process__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.process__track::before {
+  content: '';
+  position: absolute;
+  top: 28px; /* vertically centers on the step badge, see .process-step__badge height */
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--proc-line);
+  z-index: 0;
+}
+
+
+/* ------------------------------------------------------------
+   4. STEP ANATOMY
+------------------------------------------------------------ */
+.process-step {
+  position: relative;
+  z-index: 1; /* sits above the connecting line */
+  text-align: center;
+  padding: 0 0.75rem;
+}
+
+.process-step__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--proc-card-bg);
+  border: 2px solid var(--proc-accent);
+  color: var(--proc-accent);
+  font-weight: 800;
+  font-size: 1.1rem;
+  transition: background var(--proc-transition), color var(--proc-transition);
+}
+
+.process-step:hover .process-step__badge,
+.process-step:focus-within .process-step__badge {
+  background: var(--proc-accent);
+  color: #ffffff;
+}
+
+.process-step__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--proc-heading);
+  margin: 0 0 0.5rem;
+}
+
+.process-step__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--proc-text);
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   5. DESKTOP LAYOUT
+------------------------------------------------------------ */
+
+
+/* ------------------------------------------------------------
+   6. MOBILE LAYOUT (VERTICAL)
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .process {
+    padding: 4.5rem 1.25rem;
+  }
+
+  .process__track {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .process__track::before {
+    top: 0;
+    bottom: 0;
+    left: 27px; /* centers on the 56px badge: 27px + 1px (border) */
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .process-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    text-align: left;
+    padding: 0;
+  }
+
+  .process-step__badge {
+    flex-shrink: 0;
+    margin: 0;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   7. REDUCED MOTION
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .process-step__badge {
+    transition: none !important;
+  }
+}

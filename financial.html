@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>நிதி ஜோதிடம்</title>
+    <link rel="stylesheet" href="guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- ================= Left Side ================= -->
+
+        <div class="booking-left">
+
+            <img src="English/image/s4.jpg" alt="Financial Astrology">
+
+            <h2>நிதி ஜோதிடம்</h2>
+
+            <p>
+                உங்கள் பிறப்பு ஜாதகத்தின் அடிப்படையில் தனிப்பட்ட வேத ஜோதிட ஆலோசனையின் மூலம் உங்கள் நிதி வளர்ச்சிக்கான வாய்ப்புகளை அறிந்து கொள்ளுங்கள். எங்கள் அனுபவமிக்க ஜோதிடர்கள் செல்வம், வருமானம், முதலீடு, தொழில் வளர்ச்சி மற்றும் நிதி நிலைத்தன்மை குறித்து விரிவான வழிகாட்டுதலை வழங்குகின்றனர்.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ செல்வ வளர்ச்சி பகுப்பாய்வு</div>
+
+                <div class="feature">✔ வருமானம் மற்றும் தொழில் முன்னேற்றம்</div>
+
+                <div class="feature">✔ முதலீட்டு வழிகாட்டுதல்</div>
+
+                <div class="feature">✔ தொழில் வெற்றி</div>
+
+                <div class="feature">✔ அதிர்ஷ்டமான நிதி காலங்கள்</div>
+
+                <div class="feature">✔ 100% ரகசிய ஆலோசனை</div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Right Side ================= -->
+
+        <div class="booking-right">
+
+            <h1>நிதி ஜோதிட ஆலோசனையை பதிவு செய்யுங்கள்</h1>
+
+            <p>
+                தனிப்பட்ட நிதி ஜோதிட ஆலோசனையைப் பெற கீழே உள்ள விவரங்களை நிரப்பவும்.
+            </p>
+
+            <form id="financialForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>முழு பெயர்  *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மொபைல் எண் *</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            placeholder="10 இலக்க மொபைல் எண்ணை உள்ளிடவும்"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மின்னஞ்சல் முகவரி*</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த தேதி  *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த நேரம்*</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த இடம் *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>தற்போதைய தொழில்</label>
+                        <input type="text" placeholder="உதா: மென்பொருள் பொறியாளர், தொழில் உரிமையாளர்...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>முக்கிய நிதி கவலை</label>
+
+                        <select required>
+
+                            <option value="">தேர்வு செய்யவும்</option>
+
+                            <option>செல்வ வளர்ச்சி</option>
+                                                    
+                            <option>முதலீட்டு திட்டமிடல்</option>
+                                                    
+                            <option>தொழில் வளர்ச்சி</option>
+                                                    
+                            <option>வருமான உயர்வு</option>
+                                                    
+                            <option>சேமிப்பு திட்டம்</option>
+                                                    
+                            <option>கடன் மேலாண்மை</option>
+                                                    
+                            <option>சொத்து முதலீடு</option>
+                                                    
+                            <option>ஓய்வூதிய திட்டமிடல்</option>
+                                                    
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>உங்கள் நிதி தொடர்பான கேள்வி</label>
+
+                    <textarea rows="5"
+                    placeholder="உதாரணம்: தொழிலை எப்போது தொடங்கலாம் அல்லது சொத்தில் முதலீடு செய்ய சிறந்த நேரம் எது என்பதை அறிய விரும்புகிறேன்."></textarea>
+
+                </div>
+
+                <div class="checkbox">
+
+                    <input type="checkbox" required>
+
+                    <span>மேலே கொடுத்துள்ள அனைத்து விவரங்களும் சரியானவை என்பதை உறுதிப்படுத்துகிறேன்.</span> 
+                <button>
+
+                    நிதி ஆலோசனையை பெறுங்கள்
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="../service-ta.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

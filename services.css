@@ -1,0 +1,269 @@
+/* ============================================================
+   SERVICES SECTION STYLES
+   ============================================================
+   Section order:
+   1. Theme variables      -> ties into the same accent as
+                              navbar.css / hero.css
+   2. Section shell + heading
+   3. Card grid             -> equal-height via CSS Grid
+   4. Card anatomy           -> icon, title, text, button
+   5. Hover effects
+   6. Responsive breakpoints
+   7. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --svc-accent: var(--nav-active, #2563eb);
+  --svc-accent-soft: color-mix(in srgb, var(--svc-accent) 12%, transparent);
+  --svc-bg: #f8fafc;         /* section background */
+  --svc-card-bg: #ffffff;
+  --svc-card-border: #e5e7eb;
+  --svc-heading: #111827;
+  --svc-text: #4b5563;
+  --svc-shadow-resting: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --svc-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.1);
+  --svc-transition: 0.3s ease;
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL + HEADING
+------------------------------------------------------------ */
+.services {
+  background: var(--svc-bg);
+  padding: 6rem 1.5rem;
+}
+
+.services__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+}
+
+.services__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--svc-accent);
+  margin-bottom: 0.75rem;
+}
+
+.services__title {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-weight: 800;
+  color: var(--svc-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.services__subtitle {
+  color: var(--svc-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   3. CARD GRID — EQUAL HEIGHT
+------------------------------------------------------------ */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+
+/* ------------------------------------------------------------
+   4. CARD ANATOMY
+------------------------------------------------------------ */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--svc-card-bg);
+  border: 1px solid var(--svc-card-border);
+  border-radius: 16px;
+  padding: 2.25rem 1.75rem;
+  box-shadow: var(--svc-shadow-resting);
+  transition: transform var(--svc-transition), box-shadow var(--svc-transition), border-color var(--svc-transition);
+}
+.service-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--svc-accent-soft);
+  color: var(--svc-accent);
+  margin-bottom: 1.5rem;
+  transition: background var(--svc-transition), transform var(--svc-transition);
+}
+
+.service-card__icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.service-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--svc-heading);
+  margin: 0 0 0.6rem;
+}
+
+.service-card__text {
+  color: var(--svc-text);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0 0 1.75rem;
+  flex-grow: 1;
+}
+
+.service-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--svc-accent);
+  text-decoration: none;
+}
+
+.service-card__cta-arrow {
+  transition: transform var(--svc-transition);
+}
+.service-card:hover,
+.service-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: var(--svc-shadow-hover);
+  border-color: transparent;
+}
+
+.service-card:hover .service-card__icon,
+.service-card:focus-within .service-card__icon {
+  background: var(--svc-accent);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.service-card:hover .service-card__cta-arrow,
+.service-card:focus-within .service-card__cta-arrow {
+  transform: translateX(4px);
+}
+
+.service-card__cta:focus-visible {
+  outline: 2px solid var(--svc-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (max-width: 768px) {
+  .services {
+    padding: 4.5rem 1.25rem;
+  }
+  .services__grid {
+    gap: 1.5rem;
+  }
+  .service-card {
+    padding: 1.75rem 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card__icon,
+  .service-card__cta-arrow {
+    transition: none !important;
+  }
+  .service-card:hover,
+  .service-card:focus-within {
+    transform: none;
+  }
+}
+.whatsapp-btn{
+
+    position:fixed;
+
+    bottom:25px;
+
+    right:25px;
+
+    width:65px;
+
+    height:65px;
+
+    background:#25D366;
+
+    color:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    text-decoration:none;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+    z-index:9999;
+
+    transition:.3s;
+
+}
+
+.whatsapp-btn:hover{
+
+    transform:scale(1.1);
+
+    background:#1EBE5D;
+
+}
+.whatsapp-btn::before{
+
+    content:"Chat with us";
+
+    position:absolute;
+
+    right:75px;
+
+    background:#222;
+
+    color:#fff;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    font-size:14px;
+
+    opacity:0;
+
+    transition:.3s;
+
+    white-space:nowrap;
+
+}
+
+.whatsapp-btn:hover::before{
+
+    opacity:1;
+
+}

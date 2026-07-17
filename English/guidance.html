@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career guidance</title>
+    <link rel="stylesheet" href="../guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- ================= Left Side ================= -->
+
+        <div class="booking-left">
+
+            <img src="image/s3.jpg" alt="Career Guidance">
+
+            <h2>Career Guidance</h2>
+
+            <p>
+                Make confident career decisions with personalized Vedic
+                Astrology. Our expert astrologers analyze your birth chart
+                to identify the most suitable career path, job opportunities,
+                promotions, business prospects, and professional growth.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    ✔ Best Career Selection
+                </div>
+
+                <div class="feature">
+                    ✔ Job & Promotion Guidance
+                </div>
+
+                <div class="feature">
+                    ✔ Business Success Analysis
+                </div>
+
+                <div class="feature">
+                    ✔ Overseas Career Opportunities
+                </div>
+
+                <div class="feature">
+                    ✔ Personalized Career Report
+                </div>
+
+                <div class="feature">
+                    ✔ 100% Confidential Consultation
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Right Side ================= -->
+
+        <div class="booking-right">
+
+            <h1>Book Career Guidance</h1>
+
+            <p>
+                Fill in your details below to receive personalized career guidance.
+            </p>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time of Birth *</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Place of Birth *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Status</label>
+
+                        <select>
+
+                            <option>Student</option>
+                            <option>Working Professional</option>
+                            <option>Business Owner</option>
+                            <option>Job Seeker</option>
+                            <option>Freelancer</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Highest Qualification</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Profession</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Main Career Concern</label>
+
+                        <select>
+
+                            <option>Career Selection</option>
+
+                            <option>Promotion</option>
+
+                            <option>Career Change</option>
+
+                            <option>Business Growth</option>
+
+                            <option>Higher Studies</option>
+
+                            <option>Overseas Job</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Your Question</label>
+
+                    <textarea rows="5"
+                    placeholder="Describe your career concern..."></textarea>
+
+                </div>
+
+                <button type="submit">
+
+                    Get Career Guidance
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

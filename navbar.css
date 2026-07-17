@@ -1,0 +1,377 @@
+/* ============================================================
+   NAVBAR STYLES
+   ============================================================
+   Organized in clearly labeled sections so any future
+   developer (including future-you) can jump straight to the
+   part they need to change. Section order:
+
+   1. Theme variables      -> plug in your existing colors here
+   2. Reset / base          -> tiny resets scoped to the navbar
+   3. Header / sticky shell -> position + scroll behavior
+   4. Brand / logo
+   5. Desktop menu + hover animation
+   6. Active link state
+   7. Hamburger button
+   8. Mobile menu (media queries)
+   9. Accessibility & reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+   ------------------------------------------------------------
+   IMPORTANT: This is the ONLY section you should need to edit
+   to match your site's existing color theme. Nothing else in
+   this file hardcodes a color — every rule below reads from
+   these variables. Just replace the hex values with the ones
+   already used on your site (check your main stylesheet for
+   the real values) and the navbar will match automatically.
+------------------------------------------------------------ */
+:root {
+  --nav-bg: #ffffff;              /* navbar background */
+  --nav-bg-scrolled: #ffffff;     /* navbar background once scrolled (can add slight tint) */
+  --nav-text: #1f2937;            /* default link/text color */
+  --nav-text-hover: #2563eb;      /* link color on hover/focus */
+  --nav-active: #2563eb;          /* active/current-page link color + underline */
+  --nav-brand: #111827;           /* logo/brand text color */
+  --nav-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* shadow once sticky+scrolled */
+  --nav-border: #e5e7eb;          /* subtle bottom border */
+
+  --nav-height: 70px;             /* desktop navbar height */
+  --nav-height-scrolled: 58px;    /* slightly shrinks on scroll for a polished feel */
+  --nav-padding-x: 2rem;          /* horizontal page padding */
+  --nav-transition: 0.25s ease;   /* shared timing for hover/scroll animations */
+  --nav-z-index: 1000;            /* keep navbar above page content */
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET / BASE
+   ------------------------------------------------------------
+   Minimal, scoped resets. We avoid a global "* { margin:0 }"
+   here on purpose — this file should be droppable into an
+   existing project without fighting your global reset.
+------------------------------------------------------------ */
+.navbar,
+.navbar__menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  text-decoration: none;
+}
+
+
+/* ------------------------------------------------------------
+   3. HEADER / STICKY SHELL
+   ------------------------------------------------------------
+   position: sticky (not fixed) keeps the navbar in normal
+   document flow until it hits the top of the viewport, then
+   "sticks". This means you don't need to manually add
+   padding-top to <body> to compensate for a fixed navbar
+   (a common bug source). sticky is supported by every modern
+   browser (Safari 13+, Chrome, Firefox, Edge).
+------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--nav-z-index);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background var(--nav-transition), box-shadow var(--nav-transition);
+}
+
+/* Applied by JS once the user scrolls past a small threshold.
+   Gives that "compact + elevated" feel you see on most
+   production sites, without any layout jump. */
+.site-header.is-scrolled {
+  background: var(--nav-bg-scrolled);
+  box-shadow: var(--nav-shadow);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 var(--nav-padding-x);
+  max-width: 1280px;
+  margin: 0 auto;
+  transition: height var(--nav-transition);
+}
+
+.site-header.is-scrolled .navbar {
+  height: var(--nav-height-scrolled);
+}
+
+
+/* ------------------------------------------------------------
+   4. BRAND / LOGO
+------------------------------------------------------------ */
+.navbar__brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--nav-brand);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+
+/* ------------------------------------------------------------
+   5. DESKTOP MENU + HOVER ANIMATION
+   ------------------------------------------------------------
+   The hover animation uses an ::after underline that scales
+   in from 0 to full width via transform (not width/left),
+   because animating "transform" runs on the compositor thread
+   in every major browser — smoother and cheaper than animating
+   width, which forces layout recalculation on each frame.
+------------------------------------------------------------ */
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0.1rem;
+  color: var(--nav-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color var(--nav-transition);
+}
+
+/* The animated underline element */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--nav-active);
+  border-radius: 2px;
+
+  /* Start hidden, scaled to 0 width, anchored at the left */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--nav-transition);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--nav-text-hover);
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+/* ------------------------------------------------------------
+   6. ACTIVE LINK STATE
+   ------------------------------------------------------------
+   JS toggles this class on whichever link matches either:
+   (a) the current page's URL, or
+   (b) the section currently in view (scroll-spy behavior).
+   Kept as a separate class (not reusing :hover styles) so the
+   "you are here" indicator persists even when the mouse moves
+   away — hover and active are different concepts.
+------------------------------------------------------------ */
+.navbar__link.is-active {
+  color: var(--nav-active);
+  font-weight: 600;
+}
+
+.navbar__link.is-active::after {
+  transform: scaleX(1);
+}
+
+
+/* ------------------------------------------------------------
+   7. HAMBURGER BUTTON
+   ------------------------------------------------------------
+   Hidden on desktop, shown only inside the mobile media query
+   below. Built from 3 <span> bars that rotate/fade into an "X"
+   via CSS transforms driven by an .is-open class toggled in JS
+   — no separate icon font or SVG library needed.
+------------------------------------------------------------ */
+.navbar__toggle {
+  display: none; /* shown only on mobile — see media query */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: calc(var(--nav-z-index) + 1);
+}
+
+.navbar__toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--nav-brand);
+  border-radius: 2px;
+  transition: transform var(--nav-transition), opacity var(--nav-transition);
+}
+
+/* Turn the 3 bars into an "X" when the menu is open */
+.navbar__toggle.is-open .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__toggle.is-open .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.navbar__toggle.is-open .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ------------------------------------------------------------
+   8. MOBILE MENU (MEDIA QUERIES)
+   ------------------------------------------------------------
+   Breakpoints:
+   - 992px and below  -> tablet: slightly tighter spacing
+   - 768px and below  -> mobile: hamburger + slide-in menu
+   Using max-width (desktop-first) here because the instructions
+   say we're improving an EXISTING navbar, which is most often
+   already desktop-first. Flip to min-width/mobile-first if your
+   existing CSS architecture is mobile-first instead.
+------------------------------------------------------------ */
+
+/* ---- Tablet ---- */
+@media (max-width: 992px) {
+  :root {
+    --nav-padding-x: 1.25rem;
+  }
+  .navbar__menu {
+    gap: 1.25rem;
+  }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 768px) {
+  .navbar__toggle {
+    display: flex; /* reveal hamburger */
+  }
+
+  .navbar__menu {
+    /* Slide-in panel from the right, full height, below the navbar */
+    position: fixed;
+    top: var(--nav-height);
+    right: 0;
+    width: min(75vw, 320px);
+    height: calc(100vh - var(--nav-height));
+    background: var(--nav-bg);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 1.5rem;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+
+    /* Hidden by default: pushed off-screen + invisible.
+       Using transform (not display:none) so the slide-in
+       transition can actually animate. */
+    transform: translateX(100%);
+    transition: transform var(--nav-transition);
+  }
+
+  .navbar__menu.is-open {
+    transform: translateX(0);
+  }
+
+  .navbar__item {
+    width: 100%;
+  }
+
+  .navbar__link {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 0;
+  }
+
+  /* Underline animation looks odd as a full-width block on
+     mobile menus, so mobile uses a left-border accent instead
+     for the active/hover state. */
+  .navbar__link::after {
+    display: none;
+  }
+
+  .navbar__link:hover,
+  .navbar__link:focus-visible,
+  .navbar__link.is-active {
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--nav-active);
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+
+/* ------------------------------------------------------------
+   9. ACCESSIBILITY & REDUCED MOTION
+   ------------------------------------------------------------
+   Respect users who have asked their OS to minimize motion.
+   This is both good practice and, in some jurisdictions,
+   an accessibility expectation for production sites.
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .navbar,
+  .navbar__link,
+  .navbar__link::after,
+  .navbar__menu,
+  .navbar__toggle-bar {
+    transition: none !important;
+  }
+}
+
+/* Visible keyboard focus ring for all interactive navbar
+   elements — never remove outline without replacing it. */
+.navbar__link:focus-visible,
+.navbar__toggle:focus-visible {
+  outline: 2px solid var(--nav-active);
+  outline-offset: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   DEMO-ONLY STYLES
+   ------------------------------------------------------------
+   Everything below this line is only here to make the demo
+   page scrollable so you can test sticky + scroll-spy. Delete
+   this block when you drop navbar.css into your real project.
+------------------------------------------------------------ */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 2rem;
+}
+.section--alt {
+  background: #f9fafb;
+}
+.navbar__menu li button {
+  background: var(--nav-active);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.navbar__menu li button a {
+  color: #ffffff;
+  text-decoration: none;
+}

@@ -1,0 +1,163 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5f6fa;
+}
+/* Close Button */
+
+.close-btn{
+
+    background:#f7f3f3;
+    color:#080808;
+    padding: 2px 2px;
+    width: 3%;
+    position: absolute;
+    left: 1310px;
+    top: 62px;
+    border-radius: 50%;
+    cursor: pointer;
+
+}
+
+.booking-section{
+padding:60px 20px;
+}
+
+.booking-container{
+max-width:1200px;
+margin:auto;
+display:flex;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+/* Left */
+
+.booking-left{
+width:40%;
+background:#f8f3e7;
+padding:40px;
+text-align:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.booking-left img{
+width:100%;
+border-radius:15px;
+margin-bottom:25px;
+}
+
+.booking-left h2{
+color:#222;
+margin-bottom:15px;
+}
+
+.booking-left p{
+line-height:1.8;
+color:#555;
+}
+
+.booking-features{
+margin-top:25px;
+text-align:left;
+}
+
+.booking-features p{
+margin:12px 0;
+font-weight:500;
+}
+
+/* Right */
+
+.booking-right{
+width:60%;
+padding:45px;
+}
+
+.booking-right h2{
+margin-bottom:25px;
+color:#222;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:15px;
+outline:none;
+transition:.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+border-color:#d4a017;
+}
+
+.checkbox{
+display:flex;
+align-items:flex-start;
+gap:10px;
+margin:20px 0;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#d4a017;
+border:none;
+color:#fff;
+font-size:17px;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#b78b0c;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.booking-container{
+flex-direction:column;
+}
+
+.booking-left,
+.booking-right{
+width:100%;
+}
+
+.booking-left{
+padding:30px;
+}
+
+.booking-right{
+padding:30px;
+}
+
+}

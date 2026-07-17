@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>வாஸ்து ஆலோசனை</title>
+    <link rel="stylesheet" href="guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕
+    </button>
+
+    </div>
+
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="English/image/s5.jpg" alt="வாஸ்து ஆலோசனை">
+
+            <h2>வாஸ்து ஆலோசனை</h2>
+
+            <p>
+                அனுபவமிக்க வாஸ்து ஆலோசனையின் மூலம் உங்கள் வீடு அல்லது அலுவலகத்தில்
+                நல்லிணக்கம் மற்றும் நேர்மறை ஆற்றலை மேம்படுத்துங்கள்.
+                செழிப்பு, உடல்நலம், மன அமைதி மற்றும் வெற்றிக்கான
+                தனிப்பட்ட பரிந்துரைகளைப் பெறுங்கள்.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ வீடு மற்றும் அலுவலக வாஸ்து</div>
+
+                <div class="feature">✔ நேர்மறை ஆற்றல் பகுப்பாய்வு</div>
+
+                <div class="feature">✔ செல்வம் மற்றும் வளமைக்கான வழிகாட்டுதல்</div>
+
+                <div class="feature">✔ குடும்ப ஒற்றுமை</div>
+
+                <div class="feature">✔ நடைமுறை வாஸ்து பரிகாரங்கள்</div>
+
+                <div class="feature">✔ 100% ரகசிய ஆலோசனை</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>வாஸ்து ஆலோசனையை பதிவு செய்யுங்கள்</h1>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>முழு பெயர் *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மொபைல் எண் *</label>
+                        <input type="tel"
+                               id="mobile"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மின்னஞ்சல் முகவரி *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>சொத்து வகை *</label>
+
+                        <select required>
+                            <option value="">தேர்வு செய்யவும்</option>
+                            <option>வீடு</option>
+                            <option>அடுக்குமாடி குடியிருப்பு</option>
+                            <option>அலுவலகம்</option>
+                            <option>கடை</option>
+                            <option>வணிக கட்டிடம்</option>
+                            <option>தொழிற்சாலை</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>நகரம் *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மாநிலம் *</label>
+                        <input type="text" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>முக்கிய கவலை</label>
+
+                    <select>
+
+                        <option>வீட்டு வாஸ்து</option>
+                        <option>அலுவலக வாஸ்து</option>
+                        <option>வணிக வளர்ச்சி</option>
+                        <option>உடல்நலம் மற்றும் நல்வாழ்வு</option>
+                        <option>குடும்ப ஒற்றுமை</option>
+                        <option>சொத்து வாங்குதல்</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>வீட்டு வரைபடத்தை பதிவேற்றவும் (விருப்பமானது)</label>
+
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>கூடுதல் விவரங்கள்</label>
+
+                    <textarea rows="5"
+                    placeholder="உங்கள் சொத்து அல்லது குறிப்பிட்ட பிரச்சனையை விவரிக்கவும்..."></textarea>
+
+                </div>
+
+                <button type="submit">
+                    வாஸ்து ஆலோசனையை பதிவு செய்யுங்கள்
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+
+</body>
+</html>

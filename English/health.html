@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Astrology</title>
+    <link rel="stylesheet" href="../guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="image/s6.jpg" alt="Health Astrology">
+
+            <h2>Health Astrology</h2>
+
+            <p>
+                Discover personalized astrological insights about your overall
+                well-being. Understand planetary influences and receive guidance
+                to support a healthier and more balanced lifestyle.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ Personalized Health Analysis</div>
+                <div class="feature">✔ Wellness & Lifestyle Guidance</div>
+                <div class="feature">✔ Stress Management Insights</div>
+                <div class="feature">✔ Positive Energy & Balance</div>
+                <div class="feature">✔ Experienced Vedic Astrologers</div>
+                <div class="feature">✔ 100% Confidential Consultation</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>Book Health Astrology</h1>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel"
+                               id="mobile"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time of Birth *</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Place of Birth *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Main Health Concern</label>
+
+                        <select>
+
+                            <option>General Wellness</option>
+                            <option>Stress & Anxiety</option>
+                            <option>Energy & Vitality</option>
+                            <option>Mental Well-being</option>
+                            <option>Healthy Lifestyle</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Your Question</label>
+
+                    <textarea rows="5"
+                    placeholder="Share your health or wellness concern..."></textarea>
+
+                </div>
+
+                <button type="submit">
+                    Get Health Guidance
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

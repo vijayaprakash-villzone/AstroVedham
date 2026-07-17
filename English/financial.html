@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Astrology</title>
+    <link rel="stylesheet" href="../guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- ================= Left Side ================= -->
+
+        <div class="booking-left">
+
+            <img src="image/s4.jpg" alt="Financial Astrology">
+
+            <h2>Financial Astrology</h2>
+
+            <p>
+                Discover your financial potential through personalized Vedic
+                Astrology. Our expert astrologers analyze your birth chart
+                to provide insights into wealth, income, investments,
+                business growth, and financial stability.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ Wealth Potential Analysis</div>
+
+                <div class="feature">✔ Income & Career Growth</div>
+
+                <div class="feature">✔ Investment Guidance</div>
+
+                <div class="feature">✔ Business Success</div>
+
+                <div class="feature">✔ Lucky Financial Periods</div>
+
+                <div class="feature">✔ 100% Confidential Consultation</div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Right Side ================= -->
+
+        <div class="booking-right">
+
+            <h1>Book Financial Astrology</h1>
+
+            <p>
+                Fill in your details below for a personalized financial astrology consultation.
+            </p>
+
+            <form id="financialForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            placeholder="Enter 10-digit Mobile Number"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time of Birth *</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Place of Birth *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Occupation</label>
+                        <input type="text" placeholder="Software Engineer, Business Owner...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Main Financial Concern</label>
+
+                        <select required>
+
+                            <option value="">Select</option>
+
+                            <option>Wealth Growth</option>
+
+                            <option>Investment Planning</option>
+
+                            <option>Business Growth</option>
+
+                            <option>Career Income</option>
+
+                            <option>Savings Planning</option>
+
+                            <option>Debt Management</option>
+
+                            <option>Property Investment</option>
+
+                            <option>Retirement Planning</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Your Financial Question</label>
+
+                    <textarea rows="5"
+                    placeholder="Example: I want to know the best time to start a business or invest in property."></textarea>
+
+                </div>
+
+                <div class="checkbox">
+
+                    <input type="checkbox" required>
+
+                    <span>I confirm that the above details are correct.</span>
+
+                </div>
+
+                <button type="submit">
+
+                    Get Financial Guidance
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

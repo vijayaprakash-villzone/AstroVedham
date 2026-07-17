@@ -1,0 +1,109 @@
+/* ============================================================
+   STATISTICS COUNTER SECTION
+   ============================================================
+   Section order:
+   1. Theme variables
+   2. Section shell            -> solid accent band for contrast
+   3. Stat grid
+   4. Stat anatomy              -> number, suffix, label
+   5. Responsive breakpoints
+   6. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --stats-accent: var(--nav-active, #2563eb);
+  --stats-bg-start: var(--stats-accent);
+  --stats-bg-end: color-mix(in srgb, var(--stats-accent) 70%, #000000);
+  --stats-number: #ffffff;
+  --stats-label: rgba(255, 255, 255, 0.85);
+  --stats-divider: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL
+------------------------------------------------------------ */
+.stats {
+  background: linear-gradient(135deg, var(--stats-bg-start), var(--stats-bg-end));
+  padding: 5rem 1.5rem;
+}
+
+.stats__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* ------------------------------------------------------------
+   3. STAT GRID
+------------------------------------------------------------ */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.stat {
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+.stat:not(:first-child) {
+  border-left: 1px solid var(--stats-divider);
+}
+
+
+/* ------------------------------------------------------------
+   4. STAT ANATOMY
+------------------------------------------------------------ */
+.stat__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat__number {
+  font-size: clamp(2.25rem, 4vw + 1rem, 3.25rem);
+  font-weight: 800;
+  color: var(--stats-number);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; /* digits don't shift width as they change during count-up */
+}
+
+.stat__suffix {
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+  font-weight: 800;
+  color: var(--stats-number);
+}
+
+.stat__label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--stats-label);
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS
+------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .stats {
+    padding: 3.5rem 1.5rem;
+  }
+  .stats__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .stat:not(:first-child) {
+    border-left: none;
+    border-top: 1px solid var(--stats-divider);
+    padding-top: 2rem;
+  }
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ரத்தினக் கல் ஆலோசனை</title>
+    <link rel="stylesheet" href="guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="English/image/s8.jpg" alt="Gemstone Consultation">
+
+            <h2>ரத்தினக் கல் ஆலோசனை</h2>
+
+            <p>
+                உங்கள் பிறப்பு ஜாதகத்திற்கு மிகவும் பொருத்தமான ரத்தினக் கல்லை தனிப்பட்ட வேத ஜோதிட ஆலோசனையின் மூலம் அறியுங்கள். கிரகங்களின் தாக்கம் மற்றும் பாரம்பரிய ஜோதிடக் கொள்கைகளின் அடிப்படையில் எங்கள் நிபுணர்கள் உங்களுக்கு சரியான பரிந்துரைகளை வழங்குகிறார்கள்.
+            </p>
+
+            <div class="feature-list">
+
+                    <div class="feature">✔ தனிப்பட்ட ரத்தினக் கல் பரிந்துரை</div>
+
+                    <div class="feature">✔ கிரக வலிமை பகுப்பாய்வு</div>
+
+                    <div class="feature">✔ அதிர்ஷ்ட ரத்தினக் கல் தேர்வு</div>
+
+                    <div class="feature">✔ மோதிரம் மற்றும் பதக்கம் தொடர்பான ஆலோசனை</div>
+
+                    <div class="feature">✔ அணிய வேண்டிய நாள் மற்றும் நேரம்</div>
+
+                    <div class="feature">✔ 100% ரகசிய ஆலோசனை</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>ரத்தினக் கல் ஆலோசனையை பதிவு செய்யுங்கள்</h1>
+
+            <p>
+                உங்கள் பிறப்பு விவரங்களை நிரப்பி, உங்களுக்கு ஏற்ற ரத்தினக் கல் பரிந்துரையைப் பெறுங்கள்.
+            </p>
+
+            <form id="gemstoneForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>முழு பெயர் *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மொபைல் எண் *</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            placeholder="மொபைல் எண்ணை உள்ளிடவும்"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>மின்னஞ்சல் முகவரி *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த தேதி *</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த நேரம் *</label>
+                        <input type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>பிறந்த இடம் *</label>
+
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>முக்கிய கவலை</label>
+
+                        <select required>
+
+                            <option value="">தேர்வு செய்யவும்</option>
+
+                            <option>தொழில் வெற்றி</option>
+
+                            <option>திருமணம்</option>
+
+                            <option>உடல்நலம்</option>
+
+                            <option>தொழில் வளர்ச்சி</option>
+
+                            <option>நிதி நிலைத்தன்மை</option>
+
+                            <option>கல்வி</option>
+
+                            <option>பொது நலன்</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>தற்போது ஏதேனும் ரத்தினக் கல் அணிந்துள்ளீர்களா?</label>
+
+                        <select>
+
+                            <option>இல்லை</option>
+
+                            <option>ஆம்</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>உங்கள் கேள்வி</label>
+
+                    <textarea rows="5"
+                    placeholder="உங்கள் பிரச்சனை அல்லது நீங்கள் விரும்பும் ஆலோசனையை விவரிக்கவும்..."></textarea>
+
+                </div>
+
+                <button type="submit">
+
+                   ரத்தினக் கல் பரிந்துரையை பெறுங்கள்
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

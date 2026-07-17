@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>திருமண பொருத்தம் | AstroVedham</title>
+
+<link rel="stylesheet" href="marriage.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕
+    </button>
+
+    </div>
+
+<section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+        <div class="booking-left">
+
+            <img src="English/image/s2.png" alt="திருமண பொருத்தம்">
+
+            <h2>திருமண பொருத்தம்</h2>
+
+            <p id="p">
+                உண்மையான வேத ஜோதிடத்தின் மூலம் உங்களின் திருமண பொருத்தத்தை அறிந்து கொள்ளுங்கள்.
+                எங்கள் அனுபவமிக்க ஜோதிடர்கள் மணமகன் மற்றும் மணமகளின் பிறப்பு ஜாதகங்களை
+                ஆய்வு செய்து, மகிழ்ச்சியான மற்றும் வெற்றிகரமான திருமண வாழ்க்கைக்கான
+                தனிப்பட்ட ஆலோசனைகளை வழங்குகிறார்கள்.
+            </p>
+
+            <div class="features">
+                <p>✔ ஜாதக பொருத்தம்</p>
+                <p>✔ தோஷம் பகுப்பாய்வு</p>
+                <p>✔ திருமண யோக காலம்</p>
+                <p>✔ தம்பதியர் உறவு வழிகாட்டுதல்</p>
+                <p>✔ 100% ரகசிய சேவை</p>
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="booking-right">
+
+    <form id="marriageForm">
+
+    <h2>மணமகள் விவரங்கள்</h2>
+
+    <div class="form-group">
+        <label>முழு பெயர் *</label>
+        <input type="text" name="bride_name" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த தேதி *</label>
+        <input type="date" name="bride_dob" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த நேரம் *</label>
+        <input type="time" name="bride_time" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த இடம் *</label>
+        <input type="text" name="bride_place" required>
+    </div>
+
+    <hr>
+
+    <h2>மணமகன் விவரங்கள்</h2>
+
+    <div class="form-group">
+        <label>முழு பெயர் *</label>
+        <input type="text" name="groom_name" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த தேதி *</label>
+        <input type="date" name="groom_dob" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த நேரம் *</label>
+        <input type="time" name="groom_time" required>
+    </div>
+
+    <div class="form-group">
+        <label>பிறந்த இடம் *</label>
+        <input type="text" name="groom_place" required>
+    </div>
+
+    <hr>
+
+    <h2>தொடர்பு விவரங்கள்</h2>
+
+    <div class="form-group">
+        <label>மொபைல் எண் *</label>
+        <input
+            type="tel"
+            id="mobile"
+            maxlength="10"
+            pattern="[6-9][0-9]{9}"
+            placeholder="10 இலக்க மொபைல் எண்ணை உள்ளிடவும்"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label>மின்னஞ்சல் முகவரி *</label>
+        <input type="email" required>
+    </div>
+
+    <div class="form-group">
+        <label>விருப்பமான மொழி</label>
+
+        <select>
+            <option>ஆங்கிலம்</option>
+            <option>தமிழ்</option>
+            <option>தெலுங்கு</option>
+            <option>இந்தி</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>கூடுதல் தகவல்</label>
+        <textarea rows="4"
+            placeholder="ஏதேனும் கூடுதல் தகவலை இங்கே எழுதுங்கள்..."></textarea>
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" required>
+        மேலே கொடுக்கப்பட்டுள்ள அனைத்து விவரங்களும் சரியானவை என்பதை உறுதிப்படுத்துகிறேன்.
+    </div>
+
+    <button type="submit">
+        கட்டணத்திற்குத் தொடரவும்
+    </button>
+
+</form>
+
+        </div>
+
+    </div>
+    </div>
+
+</div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+
+</body>
+</html>
+

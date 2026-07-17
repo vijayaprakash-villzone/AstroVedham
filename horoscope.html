@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ஜாதக ஆய்வு பதிவு | AstroVedham</title>
+
+<link rel="stylesheet" href="horoscope.css">
+</head>
+<body>
+<div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕
+    </button>
+
+</div>
+
+<section class="booking-section">
+
+<div class="booking-container">
+
+    <!-- Left Side -->
+    <div class="booking-left">
+
+        <img src="English/image/s1.png" alt="ஜாதக ஆய்வு">
+
+        <h2>ஜாதக ஆய்வு</h2>
+
+        <p>
+            தனிப்பட்ட வேத ஜோதிடத்தின் மூலம் உங்கள் வாழ்க்கைப் பயணத்தை அறிந்து கொள்ளுங்கள்.
+            உங்கள் பிறப்பு விவரங்களைப் பகிர்ந்து, தொழில், திருமணம், நிதி,
+            உடல்நலம் மற்றும் எதிர்கால வாய்ப்புகள் குறித்து அனுபவமிக்க
+            ஜோதிடர்களின் துல்லியமான வழிகாட்டுதலைப் பெறுங்கள்.
+        </p>
+
+        <div class="booking-features">
+            <p>✔ 100% தனிப்பட்ட ஜாதக அறிக்கை</p>
+            <p>✔ அனுபவமிக்க வேத ஜோதிடர்கள்</p>
+            <p>✔ பாதுகாப்பான மற்றும் ரகசியமான சேவை</p>
+            <p>✔ 24–48 மணி நேரத்திற்குள் வழங்கப்படும்</p>
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="booking-right">
+
+        <h2>உங்கள் ஆலோசனையை பதிவு செய்யுங்கள்</h2>
+
+        <form id="bookingForm">
+
+            <div class="input-group">
+                <label>முழு பெயர் *</label>
+                <input type="text" placeholder="முழு பெயரை உள்ளிடவும்" required>
+            </div>
+
+            <div class="input-group">
+                <label>மொபைல் எண் *</label>
+
+                <input
+                type="tel"
+                id="mobile"
+                placeholder="10 இலக்க மொபைல் எண்ணை உள்ளிடவும்"
+                maxlength="10"
+                required>
+            </div>
+
+            <div class="input-group">
+                <label>மின்னஞ்சல் முகவரி *</label>
+                <input type="email" placeholder="மின்னஞ்சல் முகவரியை உள்ளிடவும்" required>
+            </div>
+
+            <div class="input-group">
+                <label>பிறந்த தேதி *</label>
+                <input type="date" required>
+            </div>
+
+            <div class="input-group">
+                <label>பிறந்த நேரம் *</label>
+                <input type="time" required>
+            </div>
+
+            <div class="input-group">
+                <label>பிறந்த இடம் *</label>
+                <input type="text" placeholder="பிறந்த இடத்தை உள்ளிடவும்" required>
+            </div>
+
+            <div class="input-group">
+                <label>விருப்பமான மொழி</label>
+
+                <select>
+                    <option>ஆங்கிலம்</option>
+                    <option>தமிழ்</option>
+                    <option>தெலுங்கு</option>
+                    <option>இந்தி</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+                <label>உங்கள் கேள்வி (விருப்பமானது)</label>
+
+                <textarea rows="4"
+                placeholder="உங்கள் கேள்வியை இங்கே எழுதுங்கள்..."></textarea>
+
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" required>
+
+                <span>மேலே கொடுக்கப்பட்டுள்ள அனைத்து விவரங்களும் சரியானவை என்பதை உறுதிப்படுத்துகிறேன்.</span>
+            </div>
+
+            <button type="submit">
+                கட்டணத்திற்குத் தொடரவும்
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+
+</body>
+</html>

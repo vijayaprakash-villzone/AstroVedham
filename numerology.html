@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>எண் கணிதம்</title>
+    <link rel="stylesheet" href="guidance.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+
+    <section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+
+        <div class="booking-left">
+
+            <img src="English/image/s7.jpg" alt="எண் கணிதம்">
+
+            <h2>எண் கணிதம்</h2>
+
+            <p>
+                தனிப்பட்ட எண் கணித ஆலோசனையின் மூலம் உங்கள் எண்களில் மறைந்துள்ள
+                அர்த்தங்களை அறிந்து கொள்ளுங்கள். உங்கள் வாழ்க்கைப் பாதை,
+                ஆளுமை, தொழில், உறவுகள் மற்றும் எதிர்கால வாய்ப்புகளை
+                எண்களின் சக்தியின் மூலம் புரிந்துகொள்ளுங்கள்.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">✔ வாழ்க்கைப் பாதை எண் பகுப்பாய்வு</div>
+
+                <div class="feature">✔ ஆளுமை எண்</div>
+
+                <div class="feature">✔ விதி எண்</div>
+
+                <div class="feature">✔ அதிர்ஷ்ட எண்கள் மற்றும் அதிர்ஷ்ட தேதிகள்</div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="booking-right">
+
+            <h1>எண் கணித ஆலோசனையை பதிவு செய்யுங்கள்</h1>
+
+            <p>
+                உங்கள் தனிப்பட்ட எண் கணித அறிக்கையைப் பெற கீழே உள்ள
+                விவரங்களை நிரப்பவும்.
+            </p>
+
+            <form id="numerologyForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>முழு பெயர் *</label>
+
+                        <input
+                            type="text"
+                            placeholder="உங்கள் முழு பெயரை உள்ளிடவும்"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>மொபைல் எண் *</label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            placeholder="மொபைல் எண்ணை உள்ளிடவும்"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>மின்னஞ்சல் முகவரி *</label>
+
+                        <input
+                            type="email"
+                            placeholder="உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>பிறந்த தேதி *</label>
+
+                        <input
+                            type="date"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>பாலினம்</label>
+
+                        <select>
+
+                            <option>தேர்வு செய்யவும்</option>
+
+                            <option>ஆண்</option>
+
+                            <option>பெண்</option>
+
+                            <option>மற்றவை</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>முக்கிய கவலை</label>
+
+                        <select>
+
+                            <option>தேர்வு செய்யவும்</option>
+
+                            <option>தொழில்</option>
+
+                            <option>திருமணம்</option>
+
+                            <option>வணிகம்</option>
+
+                            <option>உடல்நலம்</option>
+
+                            <option>நிதி</option>
+
+                            <option>கல்வி</option>
+
+                            <option>பொதுவான வாழ்க்கை வழிகாட்டுதல்</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>உங்கள் கேள்வி</label>
+
+                    <textarea
+                        rows="5"
+                        placeholder="உதாரணம்: எனது அதிர்ஷ்ட எண்கள், தொழில் வளர்ச்சி மற்றும் எதிர்கால வாய்ப்புகளை பற்றி அறிய விரும்புகிறேன்."></textarea>
+
+                </div>
+
+                <div class="checkbox">
+
+                    <input type="checkbox" required>
+
+                    <span>
+                        மேலே வழங்கப்பட்டுள்ள தகவல்கள் அனைத்தும் சரியானவை என்பதை உறுதிப்படுத்துகிறேன்.
+                    </span>
+
+                </div>
+
+                <button type="submit">
+
+                    எண் கணித அறிக்கையைப் பெறுங்கள்
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
+        e.preventDefault();
+    }
+
+});
+
+function closeForm(){
+
+    if(confirm("இந்த பதிவு படிவத்தை மூட விரும்புகிறீர்களா?")){
+
+        window.location.href="service-ta.html";
+
+    }
+
+}
+</script>
+</body>
+</html>

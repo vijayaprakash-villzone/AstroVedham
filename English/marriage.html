@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Horoscope Analysis | AstroVedham</title>
+
+<link rel="stylesheet" href="../marriage.css">
+</head>
+<body>
+    <div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+<section class="booking-section">
+
+    <div class="booking-container">
+
+        <!-- Left Side -->
+        <div class="booking-left">
+
+            <img src="image/s2.png" alt="Marriage Compatibility">
+
+            <h2>Marriage Compatibility</h2>
+
+            <p id="p">
+                Discover your compatibility through authentic Vedic Astrology.
+                Our expert astrologers analyze both birth charts and provide
+                personalized guidance for a happy and successful married life.
+            </p>
+
+            <div class="features">
+                <p>✔ Kundli Matching</p>
+                <p>✔ Dosha Analysis</p>
+                <p>✔ Marriage Timing</p>
+                <p>✔ Relationship Guidance</p>
+                <p>✔ 100% Confidential</p>
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="booking-right">
+
+            <!-- Your Marriage Compatibility Form Here -->
+    <form id="marriageForm">
+
+    <h2>Bride Details</h2>
+
+    <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="bride_name" required>
+    </div>
+
+    <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" name="bride_dob" required>
+    </div>
+
+    <div class="form-group">
+        <label>Time of Birth *</label>
+        <input type="time" name="bride_time" required>
+    </div>
+
+    <div class="form-group">
+        <label>Place of Birth *</label>
+        <input type="text" name="bride_place" required>
+    </div>
+
+    <hr>
+
+    <h2>Groom Details</h2>
+
+    <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="groom_name" required>
+    </div>
+
+    <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" name="groom_dob" required>
+    </div>
+
+    <div class="form-group">
+        <label>Time of Birth *</label>
+        <input type="time" name="groom_time" required>
+    </div>
+
+    <div class="form-group">
+        <label>Place of Birth *</label>
+        <input type="text" name="groom_place" required>
+    </div>
+
+    <hr>
+
+    <h2>Contact Details</h2>
+
+    <div class="form-group">
+        <label>Mobile Number *</label>
+        <input
+            type="tel"
+            id="mobile"
+            maxlength="10"
+            pattern="[6-9][0-9]{9}"
+            placeholder="Enter 10-digit Mobile Number"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" required>
+    </div>
+
+    <div class="form-group">
+        <label>Preferred Language</label>
+
+        <select>
+            <option>English</option>
+            <option>Tamil</option>
+            <option>Telugu</option>
+            <option>Hindi</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Additional Message</label>
+        <textarea rows="4"
+            placeholder="Any additional information..."></textarea>
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" required>
+        I confirm that all the above details are correct.
+    </div>
+
+    <button type="submit">
+        Continue to Payment
+    </button>
+
+
+</form>
+
+        </div>
+
+    </div>
+    </div>
+
+</div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+
+</body>
+</html>

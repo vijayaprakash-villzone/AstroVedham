@@ -1,0 +1,259 @@
+/* ============================================================
+   TESTIMONIALS (AUTO SLIDER) SECTION
+   ============================================================
+   Section order:
+   1. Theme variables
+   2. Section shell + heading
+   3. Slider viewport + track    -> the sliding mechanism itself
+   4. Testimonial card anatomy   -> avatar, stars, quote, name
+   5. Slider controls             -> prev/next arrows + dots
+   6. Responsive slides-per-view
+   7. Reduced motion
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. THEME VARIABLES
+------------------------------------------------------------ */
+:root {
+  --testi-accent: var(--nav-active, #2563eb);
+  --testi-bg: #ffffff;
+  --testi-card-bg: #f8fafc;
+  --testi-card-border: #e5e7eb;
+  --testi-heading: #111827;
+  --testi-text: #4b5563;
+  --testi-star-filled: #f59e0b;
+  --testi-star-empty: #e2e8f0;
+  --testi-transition: 0.3s ease;
+  --testi-slide-transition: 0.5s ease;
+}
+
+
+/* ------------------------------------------------------------
+   2. SECTION SHELL + HEADING
+------------------------------------------------------------ */
+.testimonials {
+  background: var(--testi-bg);
+  padding: 6rem 1.5rem;
+}
+
+.testimonials__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+}
+
+.testimonials__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--testi-accent);
+  margin-bottom: 0.75rem;
+}
+
+.testimonials__title {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-weight: 800;
+  color: var(--testi-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.testimonials__subtitle {
+  color: var(--testi-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   3. SLIDER VIEWPORT + TRACK
+------------------------------------------------------------ */
+.slider {
+  position: relative;
+}
+
+.slider__viewport {
+  overflow: hidden;
+}
+
+.slider__track {
+  display: flex;
+  transition: transform var(--testi-slide-transition);
+}
+.slide {
+  flex-shrink: 0;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
+}
+
+
+/* ------------------------------------------------------------
+   4. TESTIMONIAL CARD ANATOMY
+------------------------------------------------------------ */
+.testimonial-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--testi-card-bg);
+  border: 1px solid var(--testi-card-border);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  transition: transform var(--testi-transition), box-shadow var(--testi-transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+.testimonial-card__stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-card__stars svg {
+  width: 18px;
+  height: 18px;
+}
+
+.star--filled {
+  fill: var(--testi-star-filled);
+  stroke: var(--testi-star-filled);
+}
+
+.star--empty {
+  fill: none;
+  stroke: var(--testi-star-empty);
+}
+
+.testimonial-card__quote {
+  color: var(--testi-text);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+  flex-grow: 1; /* keeps the author row pinned to the bottom across uneven quote lengths */
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+}
+
+.testimonial-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover; /* crops rectangular source photos into a clean circle without distortion */
+  flex-shrink: 0;
+}
+
+.testimonial-card__name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--testi-heading);
+  margin: 0;
+}
+
+.testimonial-card__meta {
+  font-size: 0.82rem;
+  color: var(--testi-text);
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   5. SLIDER CONTROLS
+------------------------------------------------------------ */
+.slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.slider__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--testi-card-border);
+  background: var(--testi-bg);
+  color: var(--testi-heading);
+  cursor: pointer;
+  transition: background var(--testi-transition), color var(--testi-transition), transform var(--testi-transition);
+}
+
+.slider__arrow:hover,
+.slider__arrow:focus-visible {
+  background: var(--testi-accent);
+  border-color: var(--testi-accent);
+  color: #ffffff;
+}
+
+.slider__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.slider__dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.slider__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: var(--testi-card-border);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--testi-transition), transform var(--testi-transition);
+}
+
+.slider__dot[aria-current="true"] {
+  background: var(--testi-accent);
+  transform: scale(1.3);
+}
+
+.slider__arrow:focus-visible,
+.slider__dot:focus-visible {
+  outline: 2px solid var(--testi-accent);
+  outline-offset: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   6. RESPONSIVE SLIDES-PER-VIEW
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 4.5rem 1.25rem;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   7. REDUCED MOTION
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .slider__track {
+    transition: none !important;
+  }
+  .testimonial-card:hover {
+    transform: none;
+  }
+}

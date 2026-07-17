@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Horoscope Analysis | AstroVedham</title>
+
+<link rel="stylesheet" href="../horoscope.css">
+</head>
+<body>
+<div class="form-header">
+
+    <button type="button" class="close-btn" onclick="closeForm()">
+        ✕ 
+    </button>
+
+    </div>
+<section class="booking-section">
+
+<div class="booking-container">
+
+    <!-- Left Side -->
+    <div class="booking-left">
+
+        <img src="image/s1.png" alt="Horoscope image">
+        <h2>Horoscope Analysis</h2>
+
+        <p>
+            Discover your life's journey through personalized Vedic Astrology.
+            Share your birth details and receive expert guidance on career,
+            marriage, finance, health, and future opportunities.
+        </p>
+
+        <div class="booking-features">
+            <p>✔ 100% Personalized Report</p>
+            <p>✔ Expert Vedic Astrologers</p>
+            <p>✔ Secure & Confidential</p>
+            <p>✔ Delivered Within 24-48 Hours</p>
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="booking-right">
+
+        <h2>Book Your Consultation</h2>
+
+        <form id="bookingForm">
+
+            <div class="input-group">
+                <label>Full Name *</label>
+                <input type="text" placeholder="Enter Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number *</label>
+
+                <input
+                type="tel"
+                id="mobile"
+                placeholder="Enter 10-digit Mobile Number"
+                maxlength="10"
+                required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address *</label>
+                <input type="email" placeholder="Enter Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <label>Date of Birth *</label>
+                <input type="date" required>
+            </div>
+
+            <div class="input-group">
+                <label>Time of Birth *</label>
+                <input type="time" required>
+            </div>
+
+            <div class="input-group">
+                <label>Place of Birth *</label>
+                <input type="text" placeholder="Birth Place" required>
+            </div>
+
+            <div class="input-group">
+                <label>Preferred Language</label>
+
+                <select>
+                    <option>English</option>
+                    <option>Tamil</option>
+                    <option>Telugu</option>
+                    <option>Hindi</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+                <label>Your Question (Optional)</label>
+
+                <textarea rows="4"
+                placeholder="Type your question here..."></textarea>
+
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" required>
+
+                <span>I confirm that the above details are correct.</span>
+            </div>
+
+            <button type="submit">
+                Continue to Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+<script>
+const mobile = document.getElementById("mobile");
+
+mobile.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0,10);
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    const mobileValue = mobile.value;
+
+    if(!/^[6-9]\d{9}$/.test(mobileValue)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        e.preventDefault();
+    }
+
+});
+function closeForm(){
+
+    if(confirm("Are you sure you want to close this booking form?")){
+
+        window.location.href="service.html";
+
+    }
+
+}
+</script>
+
+</body>
+</html>
